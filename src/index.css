@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --win-font-family: "Segoe UI Variable", "Segoe UI", "DM Sans", system-ui, sans-serif;
+    --win-display-font: "Segoe UI Variable Display", "Segoe UI", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-family: var(--win-font-family);
+    --win-mica-bg: rgba(243, 243, 243, 0.92);
+    --win-mica-toolbar: rgba(249, 249, 249, 0.85);
+    --win-mica-border: rgba(0, 0, 0, 0.12);
+    --win-taskbar-bg: rgba(243, 243, 243, 0.82);
+  }
+
+  .dark {
+    --win-mica-bg: rgba(32, 32, 32, 0.92);
+    --win-mica-toolbar: rgba(28, 28, 28, 0.88);
+    --win-mica-border: rgba(255, 255, 255, 0.1);
+    --win-taskbar-bg: rgba(32, 32, 32, 0.8);
+  }
+
+  body, button, input, textarea, select {
+    font-family: var(--win-font-family);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--win-display-font);
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Win11React-matched Mica window chrome & taskbar glass */
+.win11-mica-window {
+  background: var(--win-mica-bg);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid var(--win-mica-border);
+}
+
+.win11-mica-toolbar {
+  background: var(--win-mica-toolbar);
+}
+
+.win11-taskbar {
+  background: var(--win-taskbar-bg);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+.win11-desktop-label {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.82), 0 0 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Windows 11 keyframe animations matching win11.blueedge.me */
+@keyframes win11-spin-ring {
+  0% {
+    stroke-dasharray: 0.01px, 43.97px;
+    transform: rotate(0deg);
+  }
+  50% {
+    stroke-dasharray: 21.99px, 21.99px;
+    transform: rotate(450deg);
+  }
+  100% {
+    stroke-dasharray: 0.01px, 43.97px;
+    transform: rotate(1080deg);
+  }
+}
+
+@keyframes win11-popintro {
+  0% {
+    transform: scale(0);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  75% {
+    transform: scale(0.82);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.win11-spinner-circle {
+  transform-origin: center center;
+  animation: win11-spin-ring 1.7s linear infinite;
+}
+
+.win11-popintro {
+  animation: win11-popintro 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tactile taskbar icon press matching .uicon in win11.blueedge.me */
+.win11-task-icon {
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.win11-task-btn:hover .win11-task-icon {
+  transform: scale(1.06);
+}
+.win11-task-btn:active .win11-task-icon {
+  transform: scale(0.7);
+  transition: transform 0.1s ease-in-out;
+}
+
+/* Windows 11 Mica / Acrylic subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 130, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 130, 0.55);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Windows 11 Web Desktop",
+  "description": "An interactive Windows 11 desktop environment featuring customizable account settings, policy-locked Wi-Fi, Microsoft Store with Classblox and YT apps, Microsoft Edge with Ultraviolet proxy.json routing, and Firebase cloud persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Guest profile icon">
+  <defs>
+    <linearGradient id="guestBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B8C0C9" />
+      <stop offset="100%" stop-color="#8C95A0" />
+    </linearGradient>
+    <clipPath id="guestCircle">
+      <circle cx="64" cy="64" r="64" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#guestCircle)">
+    <rect width="128" height="128" fill="url(#guestBg)" />
+    <circle cx="64" cy="46" r="21" fill="#F8FAFC" />
+    <path d="M22 122 C22 90 41 75 64 75 C87 75 106 90 106 122 Z" fill="#F8FAFC" />
+  </g>
+</svg>

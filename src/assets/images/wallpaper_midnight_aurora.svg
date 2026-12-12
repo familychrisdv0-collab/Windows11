@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="night" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060B19"/>
+      <stop offset="55%" stop-color="#0D1B3E"/>
+      <stop offset="100%" stop-color="#191654"/>
+    </linearGradient>
+    <radialGradient id="aurora1" cx="35%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#43C6AC" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#060B19" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aurora2" cx="78%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#060B19" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#night)"/>
+  <rect width="1920" height="1080" fill="url(#aurora1)"/>
+  <rect width="1920" height="1080" fill="url(#aurora2)"/>
+</svg>

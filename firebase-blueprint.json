@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "UserState": {
+      "title": "UserState",
+      "description": "Persisted Windows 11 desktop active account, preferences, optional PIN, custom font, custom wallpaper, installed Store apps, and Edge Ultraviolet proxy settings for a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "activeAccountId": {
+          "type": "string",
+          "description": "ID of the currently active local Windows account slot.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "Customized Microsoft-style account first name.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Customized Microsoft-style account last name.",
+          "maxLength": 60
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Preset image path or compressed avatar image data URL.",
+          "maxLength": 20000
+        },
+        "pinEnabled": {
+          "type": "boolean",
+          "description": "Whether Windows Hello PIN sign-in is enabled."
+        },
+        "pinCode": {
+          "type": "string",
+          "description": "Optional 4-12 digit Windows Hello PIN.",
+          "maxLength": 12,
+          "pattern": "^([0-9]{4,12})?$"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "maxLength": 10
+        },
+        "wallpaper": {
+          "type": "string",
+          "enum": ["bloom-light", "bloom-dark", "sunset-glow", "emerald-peaks", "midnight-aurora", "custom"],
+          "maxLength": 30
+        },
+        "customWallpaperUrl": {
+          "type": "string",
+          "description": "Optional uploaded or custom wallpaper URL.",
+          "maxLength": 20000
+        },
+        "fontFamily": {
+          "type": "string",
+          "enum": ["segoe", "inter", "jakarta", "poppins", "grotesk", "serif", "mono"],
+          "maxLength": 20
+        },
+        "installedApps": {
+          "type": "array",
+          "description": "Installed Microsoft Store app IDs."
+        },
+        "proxyCodec": {
+          "type": "string",
+          "enum": ["xor", "plain", "base64"],
+          "maxLength": 16
+        },
+        "proxyPrefix": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "proxyEnabled": {
+          "type": "boolean"
+        },
+        "proxySearchEngine": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "proxyStripHeaders": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "activeAccountId",
+        "firstName",
+        "lastName",
+        "avatarUrl",
+        "pinEnabled",
+        "pinCode",
+        "theme",
+        "wallpaper",
+        "customWallpaperUrl",
+        "fontFamily",
+        "installedApps",
+        "proxyCodec",
+        "proxyPrefix",
+        "proxyEnabled",
+        "proxySearchEngine",
+        "proxyStripHeaders",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccountProfile": {
+      "title": "AccountProfile",
+      "description": "A switchable Windows 11 account profile owned by a signed-in user (e.g., Chris, Stephan) with independent PIN, photo, wallpaper, font, and installed Store apps.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "accountId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "lastName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "pinEnabled": {
+          "type": "boolean"
+        },
+        "pinCode": {
+          "type": "string",
+          "maxLength": 12,
+          "pattern": "^([0-9]{4,12})?$"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "maxLength": 10
+        },
+        "wallpaper": {
+          "type": "string",
+          "enum": ["bloom-light", "bloom-dark", "sunset-glow", "emerald-peaks", "midnight-aurora", "custom"],
+          "maxLength": 30
+        },
+        "customWallpaperUrl": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "fontFamily": {
+          "type": "string",
+          "enum": ["segoe", "inter", "jakarta", "poppins", "grotesk", "serif", "mono"],
+          "maxLength": 20
+        },
+        "installedApps": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "accountId",
+        "firstName",
+        "lastName",
+        "avatarUrl",
+        "pinEnabled",
+        "pinCode",
+        "theme",
+        "wallpaper",
+        "customWallpaperUrl",
+        "fontFamily",
+        "installedApps",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EdgeBookmark": {
+      "title": "EdgeBookmark",
+      "description": "Saved Microsoft Edge bookmark or pinned web link.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "url", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserState" },
+      "description": "Stores each signed-in user's active Windows 11 account state, custom font, wallpaper, installed apps, and Edge Ultraviolet proxy configuration."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/AccountProfile" },
+      "description": "Subcollection of switchable Windows 11 accounts owned by the parent user."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/EdgeBookmark" },
+      "description": "Subcollection of Microsoft Edge bookmarks owned by the parent user."
+    }
+  }
+}

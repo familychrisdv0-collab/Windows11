@@ -1,0 +1,233 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidWallpaper(val) {
+      return val is string
+        && val.size() <= 30
+        && val in ['bloom-light', 'bloom-dark', 'sunset-glow', 'emerald-peaks', 'midnight-aurora', 'custom'];
+    }
+
+    function isValidFontFamily(val) {
+      return val is string
+        && val.size() <= 20
+        && val in ['segoe', 'inter', 'jakarta', 'poppins', 'grotesk', 'serif', 'mono'];
+    }
+
+    function isValidUserState(data) {
+      return data.keys().hasAll([
+          'ownerId', 'activeAccountId', 'firstName', 'lastName', 'avatarUrl',
+          'pinEnabled', 'pinCode',
+          'theme', 'wallpaper', 'customWallpaperUrl', 'fontFamily', 'installedApps',
+          'proxyCodec', 'proxyPrefix', 'proxyEnabled',
+          'proxySearchEngine', 'proxyStripHeaders',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'activeAccountId', 'firstName', 'lastName', 'avatarUrl',
+          'pinEnabled', 'pinCode',
+          'theme', 'wallpaper', 'customWallpaperUrl', 'fontFamily', 'installedApps',
+          'proxyCodec', 'proxyPrefix', 'proxyEnabled',
+          'proxySearchEngine', 'proxyStripHeaders',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.activeAccountId is string && isValidId(data.activeAccountId)
+        && data.firstName is string && data.firstName.size() >= 1 && data.firstName.size() <= 60
+        && data.lastName is string && data.lastName.size() <= 60
+        && data.avatarUrl is string && data.avatarUrl.size() <= 20000
+        && data.pinEnabled is bool
+        && data.pinCode is string && data.pinCode.size() <= 12
+        && (data.pinCode.size() == 0 || data.pinCode.matches('^[0-9]{4,12}$'))
+        && data.theme is string && data.theme in ['light', 'dark']
+        && isValidWallpaper(data.wallpaper)
+        && data.customWallpaperUrl is string && data.customWallpaperUrl.size() <= 20000
+        && isValidFontFamily(data.fontFamily)
+        && data.installedApps is list && data.installedApps.size() <= 20
+        && (data.installedApps.size() == 0 || (data.installedApps[0] is string && data.installedApps[0].size() <= 32))
+        && data.proxyCodec is string && data.proxyCodec in ['xor', 'plain', 'base64']
+        && data.proxyPrefix is string && data.proxyPrefix.size() >= 1 && data.proxyPrefix.size() <= 120
+        && data.proxyEnabled is bool
+        && data.proxySearchEngine is string && data.proxySearchEngine.size() >= 1 && data.proxySearchEngine.size() <= 256
+        && data.proxyStripHeaders is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAccountProfile(data, expectedAccountId) {
+      return data.keys().hasAll([
+          'ownerId', 'accountId', 'firstName', 'lastName', 'avatarUrl',
+          'pinEnabled', 'pinCode',
+          'theme', 'wallpaper', 'customWallpaperUrl', 'fontFamily', 'installedApps',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'accountId', 'firstName', 'lastName', 'avatarUrl',
+          'pinEnabled', 'pinCode',
+          'theme', 'wallpaper', 'customWallpaperUrl', 'fontFamily', 'installedApps',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.accountId is string && isValidId(data.accountId) && data.accountId == expectedAccountId
+        && data.firstName is string && data.firstName.size() >= 1 && data.firstName.size() <= 60
+        && data.lastName is string && data.lastName.size() <= 60
+        && data.avatarUrl is string && data.avatarUrl.size() <= 20000
+        && data.pinEnabled is bool
+        && data.pinCode is string && data.pinCode.size() <= 12
+        && (data.pinCode.size() == 0 || data.pinCode.matches('^[0-9]{4,12}$'))
+        && data.theme is string && data.theme in ['light', 'dark']
+        && isValidWallpaper(data.wallpaper)
+        && data.customWallpaperUrl is string && data.customWallpaperUrl.size() <= 20000
+        && isValidFontFamily(data.fontFamily)
+        && data.installedApps is list && data.installedApps.size() <= 20
+        && (data.installedApps.size() == 0 || (data.installedApps[0] is string && data.installedApps[0].size() <= 32))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEdgeBookmark(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'url', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'url', 'createdAt'])
+        && data.ownerId is string && isValidId(data.ownerId) && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.url is string && data.url.size() >= 1 && data.url.size() <= 2048
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserState(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserState(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['firstName', 'lastName', 'avatarUrl', 'updatedAt'])
+          ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['pinEnabled', 'pinCode', 'updatedAt'])
+          ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['theme', 'wallpaper', 'customWallpaperUrl', 'fontFamily', 'updatedAt'])
+          ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['installedApps', 'updatedAt'])
+          ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'proxyCodec', 'proxyPrefix', 'proxyEnabled',
+            'proxySearchEngine', 'proxyStripHeaders', 'updatedAt'
+          ])
+          ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'activeAccountId', 'firstName', 'lastName', 'avatarUrl',
+            'pinEnabled', 'pinCode',
+            'theme', 'wallpaper', 'customWallpaperUrl', 'fontFamily', 'installedApps',
+            'proxyCodec', 'proxyPrefix', 'proxyEnabled',
+            'proxySearchEngine', 'proxyStripHeaders', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(userId) && isOwner(userId);
+
+      match /accounts/{accountId} {
+        allow get: if isValidId(userId) && isValidId(accountId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(accountId)
+          && isOwner(userId)
+          && isValidAccountProfile(incoming(), accountId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(accountId)
+          && isOwner(userId)
+          && isValidAccountProfile(incoming(), accountId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().accountId == existing().accountId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'firstName', 'lastName', 'avatarUrl',
+            'pinEnabled', 'pinCode',
+            'theme', 'wallpaper', 'customWallpaperUrl', 'fontFamily', 'installedApps',
+            'updatedAt'
+          ]);
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(accountId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+      }
+
+      match /bookmarks/{bookmarkId} {
+        allow get: if isValidId(userId) && isValidId(bookmarkId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(bookmarkId)
+          && isOwner(userId)
+          && isValidEdgeBookmark(incoming())
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+
+        allow update: if false;
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(bookmarkId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.ownerId == request.auth.uid;
+      }
+    }
+  }
+}

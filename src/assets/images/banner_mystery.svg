@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <radialGradient id="mys-glow" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="45%" stop-color="#6366F1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="mys-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#mys-bg)"/>
+  <rect width="800" height="450" fill="url(#mys-glow)"/>
+  <g stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1.5">
+    <line x1="120" y1="0" x2="120" y2="450"/>
+    <line x1="260" y1="0" x2="260" y2="450"/>
+    <line x1="400" y1="0" x2="400" y2="450"/>
+    <line x1="540" y1="0" x2="540" y2="450"/>
+    <line x1="680" y1="0" x2="680" y2="450"/>
+    <line x1="0" y1="112" x2="800" y2="112"/>
+    <line x1="0" y1="225" x2="800" y2="225"/>
+    <line x1="0" y1="338" x2="800" y2="338"/>
+  </g>
+  <circle cx="400" cy="225" r="120" fill="none" stroke="#60CDFF" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="400" cy="225" r="88" fill="#0F172A" fill-opacity="0.85" stroke="#818CF8" stroke-width="2.5"/>
+  <text x="400" y="250" text-anchor="middle" font-size="76" font-weight="800" fill="#F8FAFC" font-family="system-ui, sans-serif" letter-spacing="8">???</text>
+</svg>
